@@ -1,0 +1,30 @@
+[package]
+name = "countingrooms"
+version = "0.1.0"
+edition = "2024"
+
+# Explicit source paths matching the root-file layout convention.
+[[bin]]
+name = "countingrooms"
+path = "main.rs"
+
+[lib]
+name = "countingrooms"
+path = "lib.rs"
+
+[dependencies]
+
+# Benchmarks require a full native toolchain (MSVC or MinGW).
+# Uncomment both blocks to run: cargo bench
+# [dev-dependencies]
+# criterion = { version = "0.5", features = ["html_reports"] }
+
+# [[bench]]
+# name = "countingrooms_bench"
+# harness = false
+
+[profile.release]
+opt-level       = 3
+lto             = true
+codegen-units   = 1
+panic           = "abort"
